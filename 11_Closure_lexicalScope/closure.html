@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="Orange">Orange</button>
+    <button id="green">Green</button>
+    
+</body>
+<script>
+        //Lexical Scope
+        function outer(){
+            let username="Usman"
+            function inner(){
+                console.log(username);
+            }
+            inner();
+        }
+        outer();
+  //Clousure
+        function  makeFunc(){
+            let username="usmanSheikh";
+            function displayName(){
+                console.log("username :",username);
+            }
+            return displayName
+        }
+        const chai = makeFunc();
+        chai(); 
+    </script>
+
+<script>
+    // document.getElementById("Orange").onclick= ()=>{
+    //     document.body.style.backgroundColor ="Orange";
+    // }
+    //   document.getElementById("green").onclick= ()=>{
+    //     document.body.style.backgroundColor ="Green";
+    // }
+    // here we used lexical scope or closure 
+
+    function outer(color){
+
+       return function inner(){
+            document.body.style.backgroundColor =`${color}`;
+        }
+       
+    }
+    document.getElementById("Orange").onclick = outer("Orange");
+    document.getElementById("green").onclick = outer("green");
+
+</script> 
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" 
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" 
+    crossorigin="anonymous">
+</head>
+<body style="background-color: #414141; color:white">
+    <!--
+0	UNSENT	Client has been created. open() not called yet.
+1	OPENED	open() has been called.
+2	HEADERS_RECEIVED	send() has been called, and headers and status are available.
+3	LOADING	Downloading; responseText holds partial data.
+4	DONE	The operation is complete. 
+    -->
+   <div class="card" style="width: 18rem;">
+  <img src="..." class="card-img-top" alt="img">
+  <div class="card-body">
+    <p class="name" style="color:black">Name:</p>
+    <p class="card-text" style="color:black">Followers:</p>
+    <button class="btn" style="color: rgb(45, 45, 205) ">Show Profile</button>
+  </div>
+</div>
+</body>
+<script>
+    let url = "https://api.github.com/users/hiteshchoudhary";
+    
+    // Step 1: Create a new XMLHttpRequest object
+    let xhr = new XMLHttpRequest();
+    // Step 2: Set up the request (method, URL, async true/false)
+    xhr.open('GET',url);
+    // Step 3: Listen for changes in readyState
+    xhr.onreadystatechange = function(){
+        console.log(xhr.readyState);
+
+        // Check if the request is complete (readyState 4) and successful (status 200)
+  if (xhr.readyState === 4 && xhr.status === 200) {
+    // Get the response data
+  //  console.log(xhr.responseText); // The data from the server
+    let data = JSON.parse(xhr.responseText); //convert String into object
+   //   console.log(typeof data); // string But When we convert into Json then datatype is object
+  
+   document.querySelector(".btn").addEventListener("click",()=>{    
+    let img = document.querySelector(".card-img-top").src = data.avatar_url;
+    let name = document.querySelector(".name").innerHTML=`Name :${data.name}`;
+ let p = document.querySelector(".card-text").innerHTML= `Followers:  ${data.followers}`;
+   })
+   console.log(data);
+   console.log(data.followers)
+   console.log(data.name);
+   console.log(data.avatar_url)
+   
+  } else if (xhr.readyState === 4) {
+    // Handle errors if the request is done but failed
+    console.log('Error: ', xhr.status);
+  }
+
+    }
+    xhr.send();
+</script>
+</html>

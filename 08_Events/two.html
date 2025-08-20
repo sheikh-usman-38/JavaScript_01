@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai or Code</h1>
+    <button id="Stop">Click me</button>
+</body>
+<script>
+    // const name = function sayhello(){
+    //     console.log("UsmanQurashi");
+    // }
+    // setTimeout(name,3000);
+   //++++++++++++++ Also write this way+++++++++++++++++++
+    setTimeout(()=>{
+        console.log("usman")
+    },3000);
+
+//***************************setInterval(function, delayTime);******************
+//setInterval is a built-in JavaScript function that runs a piece of code again and again
+function nameChange(){
+    document.querySelector("h1").innerHTML="Best Series in youtube";
+} 
+const changeName = setTimeout(nameChange,3000);
+
+  document.querySelector("#Stop").addEventListener("click",()=>{
+    clearTimeout(changeName);
+    console.log("STOPPED");
+  })
+
+</script>
+</html>

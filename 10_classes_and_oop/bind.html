@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>Button Clicked</button>
+</body>
+<script>
+    class React{
+        constructor(){
+            this.library= "React",
+            this.server ="https://localhost:3000"
+
+           document
+           .querySelector("button")
+           .addEventListener("click",this.handleClick.bind(this))
+        }
+        handleClick(){
+            console.log("btn was clicked");
+            console.log(this.server);
+          //  console.log(this.server);//undefined
+//The problem is because event listeners change the this context. 
+// You need to bind or use arrow functions to keep the class’s this
+        }
+    }
+    let chai = new React();
+    console.log(chai);
+</script>
+
+</html>
+
+
+//  Notes
+/*
+so .bind we used when we used event listener because
+ this not access own class property 
+🔹 Why .bind(this) is used
+
+In JavaScript classes, when you pass a method (like this.handleClick) 
+to an event listener, the value of this changes.
+
+In event listeners → this by default points to the HTML element that
+ triggered the event (like <button>).
+
+That’s why inside handleClick(), this.server becomes undefined,
+ because the button doesn’t have a server property.
+
+🔹 What .bind(this) does
+
+.bind(this) forces the method to always use the class object’s
+ this, not the button’s this.
+
+So even if the event listener calls it, the context stays
+ the same → your class properties (this.server, this.library) are accessible.
+*/
